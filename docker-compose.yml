@@ -1,0 +1,13 @@
+services:
+  deepseek-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      BACKEND: ${BACKEND:-deepseek}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      # Set API_KEYS_FILE to the mounted path; keys survive image recreation.
+      API_KEYS_FILE: /app/data/api_keys.json
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
